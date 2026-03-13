@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classroom Account Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>🍎 Classroom Account Tracker</h1>
+    <p class="subtitle">Manage your school account spending in one place</p>
+  </header>
+
+  <main>
+    <!-- ============ DASHBOARD ============ -->
+    <section id="dashboard" class="dashboard">
+      <h2>Account Overview</h2>
+      <div class="account-cards" id="account-cards"></div>
+    </section>
+
+    <!-- ============ ADD / EDIT TRANSACTION ============ -->
+    <section id="transaction-form-section" class="form-section">
+      <h2 id="form-title">Add Transaction</h2>
+      <form id="transaction-form" autocomplete="off">
+        <input type="hidden" id="edit-id" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="account-select">Account</label>
+            <select id="account-select" required></select>
+          </div>
+          <div class="form-group">
+            <label for="tx-type">Type</label>
+            <select id="tx-type" required>
+              <option value="expense">Expense</option>
+              <option value="deposit">Deposit</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tx-amount">Amount ($)</label>
+            <input type="number" id="tx-amount" min="0.01" step="0.01" placeholder="0.00" required />
+          </div>
+          <div class="form-group">
+            <label for="tx-date">Date</label>
+            <input type="date" id="tx-date" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tx-category">Category</label>
+            <select id="tx-category" required></select>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="tx-description">Description</label>
+          <input type="text" id="tx-description" placeholder="e.g. Markers and poster board" maxlength="200" required />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="form-submit-btn">Add Transaction</button>
+          <button type="button" class="btn btn-secondary" id="form-cancel-btn" style="display:none;">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ TRANSACTION HISTORY ============ -->
+    <section id="history-section" class="history-section">
+      <div class="history-header">
+        <h2>Transaction History</h2>
+        <div class="history-controls">
+          <select id="filter-account" title="Filter by account">
+            <option value="all">All Accounts</option>
+          </select>
+          <select id="filter-category" title="Filter by category">
+            <option value="all">All Categories</option>
+          </select>
+          <button class="btn btn-small btn-outline" id="export-btn" title="Export to CSV">Export CSV</button>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table id="history-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Account</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th class="text-right">Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+        <p id="no-transactions" class="empty-state">No transactions yet. Add one above to get started!</p>
+      </div>
+    </section>
+
+    <!-- ============ ACCOUNT SETTINGS ============ -->
+    <section id="settings-section" class="settings-section">
+      <h2>Account Settings</h2>
+      <p class="hint">Rename your accounts or set starting balances to match your school records.</p>
+      <div id="account-settings"></div>
+
+      <hr class="settings-divider" />
+
+      <h3>Categories</h3>
+      <p class="hint">Add, rename, or remove spending categories.</p>
+      <div id="category-settings"></div>
+      <div class="category-add-row">
+        <input type="text" id="new-category-input" placeholder="New category name" maxlength="60" />
+        <button class="btn btn-primary btn-small" id="add-category-btn">Add Category</button>
+      </div>
+
+      <hr class="settings-divider" />
+      <button class="btn btn-primary" id="save-settings-btn">Save All Settings</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data is saved in your browser's local storage.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
